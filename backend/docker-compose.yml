@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: relion
+      POSTGRES_PASSWORD: relion
+      POSTGRES_DB: relionflow
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg2://relion:relion@db:5432/relionflow
+      SECRET_KEY: supersecret
+      SLURM_BIN_PATH: /usr/bin
+      DEFAULT_CONTAINER_IMAGE: relion:4.0
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
